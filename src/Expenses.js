@@ -6,19 +6,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { ESSENTIAL_CATEGORIES } from "./constants";
-
-function createData(name, calories, fat, carbs) {
-  return { name, calories, fat, carbs };
-}
-
-const rows = [
-  createData("Rent", "2022-06-02", 6.0, ESSENTIAL_CATEGORIES[1]),
-  createData("Electricity & Water", "2022-06-02", 9.0, ESSENTIAL_CATEGORIES[4]),
-  createData("Phone", "2022-06-02", 16.0, ESSENTIAL_CATEGORIES[4]),
-  createData("Internet", "2022-06-02", 3.7, ESSENTIAL_CATEGORIES[4]),
-  createData("Transportation", "2022-06-02", 16.0, ESSENTIAL_CATEGORIES[2]),
-];
+import { rows } from "./sampleExpenses";
 
 export default function Expenses() {
   return (
@@ -43,9 +31,9 @@ export default function Expenses() {
                 <TableCell component="th" scope="row">
                   {row.name}
                 </TableCell>
-                <TableCell align="right">{row.calories}</TableCell>
-                <TableCell align="right">{row.fat}</TableCell>
-                <TableCell align="right">{row.carbs}</TableCell>
+                <TableCell align="right">{row.date}</TableCell>
+                <TableCell align="right">{row.amount}</TableCell>
+                <TableCell align="right">{row.category}</TableCell>
               </TableRow>
             ))}
           </TableBody>

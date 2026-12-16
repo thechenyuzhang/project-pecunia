@@ -6,7 +6,7 @@ export const ESSENTIAL_CATEGORIES = [
   "Utilities",
   "Insurance",
   "Medical & Healthcare",
-  "Saving, INvesting, Debt Payments",
+  "Saving, Investing, Debt Payments",
 ];
 
 export const NONESSENTIAL_CATEGORIES = [

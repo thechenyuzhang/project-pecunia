@@ -27,7 +27,7 @@ export default function Input() {
   const [currency, setCurrency] = React.useState("EUR");
   const [value, setValue] = React.useState("Controlled");
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (event) => {
     setCurrency(event.target.value);
   };
 
