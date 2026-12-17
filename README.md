@@ -1,6 +1,6 @@
-# Pecunia · A spending table that agrees with its chart
+# Pecunia · Can I trace a chart slice back to a bill?
 
-Five sample expenses feed both a transaction table and a category chart. The chart now derives its values from the same rows, so editing a sample amount changes both views.
+I built Pecunia to make my own spending easier to understand. I wanted to see why a category looked large without keeping separate totals for the chart. The public dashboard uses **five sample expenses** in Canadian dollars.
 
 ## Reconcile the sample ledger
 
@@ -11,22 +11,23 @@ Five sample expenses feed both a transaction table and a category chart. The cha
 | Transportation | 16.00 | 16.00 |
 | **Total** | **Five entries** | **50.70** |
 
-The reduction rounds each amount to cents before summing. The utility subtotal is therefore stored as 2,870 cents. For a small experiment, increase the internet row from 3.70 to 4.70. The expected utility subtotal becomes 29.70 and the overall total becomes 51.70. Housing and transportation should stay fixed.
+[The ledger](src/sampleExpenses.js) rounds each amount to cents before summing. [Expenses](src/Expenses.js) displays the rows and [Chart](src/Chart.js) converts the totals back to dollars. The [sample check](sample.test.mjs) passed for all three categories and the 5,070-cent total.
 
-## Implementation
+## Change just the internet bill
 
-[Sample expenses](src/sampleExpenses.js) aggregate amounts as integer cents. [Expenses](src/Expenses.js) renders each row and [Chart](src/Chart.js) converts totals back to Canadian dollars. The input panel is still a separate prototype.
+Increasing the sample bill from CAD 3.70 to 4.70 should move utilities from 28.70 to 29.70 and the total to 51.70. Housing and transportation should stay fixed. That edit would intentionally break the original fixture assertions.
 
-Use `npm ci` and `npm start` for the interface. With Node 22.12 or newer, the sample check below works without React or a chart renderer. Adjust one utility bill and inspect the resulting category sum.
+The data entry panel remains separate. The check covers arithmetic on the fixed ledger and leaves the full interaction from entering a bill to redrawing the chart untested.
 
-## Local check
+<details>
+<summary>Check the numbers locally</summary>
+
+With Node 22.12 or newer, run the original fixture check without installing React.
 
 ```sh
 node sample.test.mjs
 ```
 
-## Verification and limits
+Use `npm ci` and `npm start` to inspect the dashboard. After trying the edit, restore the original sample before rerunning the check.
 
-The local test matched all three category sums and the combined total.
-
-The automated check covers the sample arithmetic. Entering a new expense through the separate input panel would require a further integration test.
+</details>
